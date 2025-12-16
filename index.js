@@ -44,12 +44,36 @@ function battle(myArmy, opposingArmy) {
     return 'Opponent retreated';
   } else {
     for (let i = 0; i <= aL - 1; i++) {
-      let myChar = myArmy[i].charCodeAt(0);
-      let opChar = opposingArmy[i].charCodeAt(0);
+      let myChar;
+      let opChar;
+      let myWins = 0;
+      let opWins = 0;
+      // check which range
+      myChar = strength(myArmy[i]);
+      opChar = strength(opposingArmy[i]);
       console.log(myChar, opChar);
-
-      //if () {}
+      // Check who is leading
+      if (myChar > opChar) {
+        myWins = myWins++;
+      } else if (myChar < opChar) {
+        opWins = opWins++;
+      }
       // identify what kind of character
     }
+    console.log(myWins, 'vs', opWins);
   }
+}
+
+function strength(char) {
+  let num = char.charCodeAt(0);
+  if (num >= 97 && num <= 122) {
+    num = num - 96;
+  } else if (num >= 65 && num <= 90) {
+    num = num - 38;
+  } else if (num >= 48 && num <= 57) {
+    num = num - 48;
+  } else {
+    num = 0;
+  }
+  return num;
 }
