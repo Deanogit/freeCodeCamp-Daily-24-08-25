@@ -14,20 +14,42 @@
 // "We lost" if the opposing army won more battles.
 // "It was a tie" if both armies won the same number of battles.
 
+// function battle(myArmy, opposingArmy) {
+//console.log(myArmy, opposingArmy)
+// check length is equal
+//if (myArmy.length === opposingArmy.length) {
+//  console.log("Equal, fight on!");
+//  for (let i = 0; i <= myArmy.length - 1; i++) {
+// chars a-z 0-26
+//  if (myArmy[i].charCodeAt(0) > 67 && myArmy[i].charCodeAt(0) < 122) {
+//  console.log(myArmy[i].charCodeAt(0) - 67)
+//  } else if (myArmy[i].charCodeAt(0) > )
+// chars A-Z 27-52
+
+//  }
+// } else if (myArmy.length > opposingArmy.length) {
+//  console.log("Opponent retreated")
+//} else if (myArmy.length < opposingArmy.length){
+//  console.log("We retreated")
+// }
+//  return myArmy;
+// }
+
 function battle(myArmy, opposingArmy) {
-  console.log(myArmy, opposingArmy);
-  // check length is equal
-  if (myArmy.length === opposingArmy.length) {
-    console.log('Equal, fight on!');
-    for (let i = 0; i <= myArmy.length - 1; i++) {
-      // chars a-z 0-26
-      if (myArmy[i].charCodeAt(0)) console.log(myArmy[i].charCodeAt(0) - 67);
-      // chars A-Z 27-52
+  let aL = myArmy.length;
+  let bL = opposingArmy.length;
+  if (aL < bL) {
+    return 'We retreated';
+  } else if (aL > bL) {
+    return 'Opponent retreated';
+  } else {
+    for (let i = 0; i <= aL - 1; i++) {
+      let myChar = myArmy[i].charCodeAt(0);
+      let opChar = opposingArmy[i].charCodeAt(0);
+      console.log(myChar, opChar);
+
+      //if () {}
+      // identify what kind of character
     }
-  } else if (myArmy.length > opposingArmy.length) {
-    console.log('Opponent retreated');
-  } else if (myArmy.length < opposingArmy.length) {
-    console.log('We retreated');
   }
-  //  return myArmy;
 }
