@@ -38,6 +38,8 @@
 function battle(myArmy, opposingArmy) {
   let aL = myArmy.length;
   let bL = opposingArmy.length;
+  let myWins = 0;
+  let opWins = 0;
   if (aL < bL) {
     return 'We retreated';
   } else if (aL > bL) {
@@ -46,21 +48,25 @@ function battle(myArmy, opposingArmy) {
     for (let i = 0; i <= aL - 1; i++) {
       let myChar;
       let opChar;
-      let myWins = 0;
-      let opWins = 0;
       // check which range
       myChar = strength(myArmy[i]);
       opChar = strength(opposingArmy[i]);
       console.log(myChar, opChar);
       // Check who is leading
       if (myChar > opChar) {
-        myWins = myWins++;
+        myWins++;
       } else if (myChar < opChar) {
-        opWins = opWins++;
+        opWins++;
       }
       // identify what kind of character
     }
     console.log(myWins, 'vs', opWins);
+    if (myWins > opWins) {
+      return 'We won';
+    } else if (myWins < opWins) {
+      return 'We lost';
+    }
+    return 'It was a tie';
   }
 }
 
